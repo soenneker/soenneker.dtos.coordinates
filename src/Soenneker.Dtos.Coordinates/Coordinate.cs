@@ -46,7 +46,7 @@ public readonly struct Coordinate : ISpanFormattable
     /// <returns>A string representation of the coordinate.</returns>
     public override string ToString()
     {
-        return string.Create(CultureInfo.InvariantCulture, $"{Latitude}, {Longitude}");
+        return string.Create(CultureInfo.InvariantCulture, stackalloc char[64], $"{Latitude}, {Longitude}");
     }
 
     /// <summary>
