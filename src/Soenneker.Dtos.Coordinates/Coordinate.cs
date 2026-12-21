@@ -59,6 +59,10 @@ public readonly struct Coordinate : ISpanFormattable
     {
         formatProvider ??= CultureInfo.InvariantCulture;
 
+        Span<char> buffer = stackalloc char[256];
+        if (TryFormat(buffer, out int written, format, formatProvider))
+            return new string(buffer[..written]);
+
         return $"{Latitude.ToString(format, formatProvider)}, {Longitude.ToString(format, formatProvider)}";
     }
 
